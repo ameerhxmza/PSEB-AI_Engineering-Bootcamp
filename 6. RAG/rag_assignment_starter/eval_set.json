@@ -1,0 +1,12 @@
+[
+  {"question": "How many kilograms can I check in Economy?", "source": "baggage.md"},
+  {"question": "What is the charge for each extra kilogram of luggage?", "source": "baggage.md"},
+  {"question": "Will I get my money back if I cancel two days before the flight?", "source": "refunds.md"},
+  {"question": "What happens if the airline cancels my flight?", "source": "refunds.md"},
+  {"question": "When does online check-in open?", "source": "checkin.md"},
+  {"question": "What ID do I need for a domestic flight?", "source": "checkin.md"},
+  {"question": "Can my dog sit with me in the cabin?", "source": "pets.md"},
+  {"question": "I am 34 weeks pregnant, can I fly?", "source": "special_assistance.md"},
+  {"question": "How much does it cost for my 10 year old to fly alone?", "source": "special_assistance.md"},
+  {"question": "How many miles do I need for a free ticket?", "source": "loyalty.md"}
+]
