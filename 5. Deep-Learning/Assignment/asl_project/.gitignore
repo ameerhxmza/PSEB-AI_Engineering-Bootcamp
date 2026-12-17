@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Jupyter and test artifacts
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Local settings and secrets
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+
+# Generated model and training artifacts
+*.keras
+*.h5
+logs/
+runs/
+
+# Operating system files
+.DS_Store
+Thumbs.db
