@@ -1,0 +1,58 @@
+Model: gemini-3.1-flash-lite
+
+======================================================================
+Q1: List the first three Datamuse synonyms for resilient in API order with their raw scores.
+  -> call get_synonyms({'word': 'resilient'})
+  <- bouncy (score 1001)
+     elastic (score 1000)
+     live (score 999)
+     lively (score 998)
+     spirited (score 997)
+ANSWER: The first three synonyms for "resilient" provided by the API, along with their raw scores, are:
+
+1. **bouncy** (1001)
+2. **elastic** (1000)
+3. **live** (999)
+
+======================================================================
+Q2: Teach me resilient in the context of a person recovering from setbacks. Give the meaning, discuss three synonym candidates and then quiz me.
+  -> call get_meanings({'word': 'resilient'})
+  <- adjective: (of objects or substances) Returning quickly to original shape after force is applied; elastic.
+     adjective: (organisms or people, of systems) Returning quickly to normal after damaging events or conditions.
+  -> call get_synonyms({'word': 'resilient'})
+  <- bouncy (score 1001)
+     elastic (score 1000)
+     live (score 999)
+     lively (score 998)
+     spirited (score 997)
+  -> call make_quiz({'correct_meaning': 'Able to recover quickly from difficult conditions or setbacks.', 'wrong_meanings': ['Having a tendency to avoid responsibility or work.', 'Showing a lack of interest or concern about important matters.'], 'word': 'resilient'})
+  <- What does 'resilient' mean?
+     A. Showing a lack of interest or concern about important matters.
+     B. Having a tendency to avoid responsibility or work.
+     C. Able to recover quickly from difficult conditions or setbacks.
+     Choose one letter.
+ANSWER: In the context of a person recovering from setbacks, **resilient** describes someone who has the mental and emotional strength to "bounce back" after facing adversity, failure, or trauma. Rather than being permanently broken by a difficult experience, a resilient person adapts and continues to move forward.
+
+### Synonym Candidates
+When looking for synonyms for a resilient person, we have to be careful, as many words related to "resilience" actually refer to physical objects.
+
+1.  **Spirited:** This is a strong candidate. It implies a person has energy, enthusiasm, and determination. A spirited person often possesses the inner fire needed to overcome obstacles.
+2.  **Lively:** While this word suggests energy, it is a poor fit for this context. "Lively" usually describes someone who is cheerful or active in a social setting, not necessarily someone who is enduring or recovering from a hardship.
+3.  **Bouncy:** This is a literal synonym for physical elasticity (like a rubber ball). It does not fit a person recovering from setbacks; using it would sound confusing or even dismissive of their struggle.
+
+***
+
+### Quiz
+What does 'resilient' mean?
+
+A. Showing a lack of interest or concern about important matters.
+B. Having a tendency to avoid responsibility or work.
+C. Able to recover quickly from difficult conditions or setbacks.
+
+Choose one letter.
+
+======================================================================
+Q3: Look up the dictionary definition of qzxvplmzzk and quiz me on it.
+  -> call get_meanings({'word': 'qzxvplmzzk'})
+  <- Error: Dictionary lookup failed. No dictionary entry for 'qzxvplmzzk'. Check the spelling.
+ANSWER: It appears that "qzxvplmzzk" is not a recognized word in the dictionary. Could you please check the spelling and try again?

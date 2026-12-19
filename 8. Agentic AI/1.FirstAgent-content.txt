@@ -1,0 +1,7 @@
+
+--- New Game ---
+Guess: 50, Feedback: Too low!
+Guess: 75, Feedback: Too high!
+Guess: 62, Feedback: Too high!
+Guess: 56, Feedback: Too high!
+Guess: 53, Feedback: Correct!

@@ -1,0 +1,14 @@
+{
+    "transactions": [
+        {
+            "id": 1,
+            "date": "2026-12-19",
+            "amount": 150000,
+            "category": "Salary",
+            "type": "income",
+            "description": "Monthly salary (received today)"
+        }
+    ],
+    "budgets": [],
+    "investments": []
+}

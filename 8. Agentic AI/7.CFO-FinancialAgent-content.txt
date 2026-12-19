@@ -1,0 +1,6 @@
+{"role": "user", "content": "hi"}
+{"role": "assistant", "content": "Hello! I\u2019m your Personal CFO Agent, ready to help you manage your finances.  \n\nWhat would you like to work on today?  \n\n- Record income or expenses  \n- Analyze spending patterns  \n- Create a monthly budget  \n- Calculate loan installments (EMI)  \n- Generate profit & loss statements  \n- Forecast cash flow  \n- Track and analyze investments  \n- Import bank transactions from a CSV file  \n\nJust let me know what you need, and I\u2019ll guide you through it."}
+{"role": "user", "content": "I received my monthly salary of 150000 PKR today."}
+{"role": "assistant", "content": "Great! Let\u2019s record that salary payment as an income transaction.\n\nCould you confirm (or adjust) the following details?\n\n- **Amount:**\u202f150,000\u202fPKR  \n- **Category:**\u202fSalary  \n- **Description:**\u202fMonthly salary (received today)  \n\nIf everything looks good, just say \u201cYes, record it\u201d (or let me know any changes)."}
+{"role": "user", "content": "Yes record it"}
+{"role": "assistant", "content": "\u2705 Your salary of **150,000\u202fPKR** has been recorded as an income under the **Salary** category.\n\nLet me know what you\u2019d like to do next\u2014e.g., add any expenses, set up a budget, calculate a loan EMI, view a profit\u2011and\u2011loss summary, etc."}
