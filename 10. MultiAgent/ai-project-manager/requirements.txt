@@ -1,0 +1,7 @@
+langgraph
+openai
+python-dotenv
+pydantic
+rank-bm25
+pypdf
+python-docx

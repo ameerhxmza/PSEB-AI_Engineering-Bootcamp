@@ -1,0 +1,295 @@
+{
+    "status": "success",
+    "project": {
+        "project_name": "AI-Powered Project Management Tool",
+        "project_summary": "A web application that ingests project requirement documents, uses Retrieval Augmented Generation (RAG) to extract context, generates a structured project plan with tasks, subtasks, assignments, and outputs JSON. The system includes backend services, AI pipelines, and a responsive frontend UI.",
+        "tasks": [
+            {
+                "id": "T001",
+                "title": "Project Initialization & Architecture Design",
+                "description": "Define overall system architecture, select tech stack, set up repositories, CI/CD pipelines, and create initial documentation.",
+                "owner_role": "backend",
+                "assignee": "Ali",
+                "priority": "high",
+                "estimated_hours": 12.0,
+                "dependencies": [],
+                "subtasks": [
+                    {
+                        "id": "T001-S01",
+                        "title": "Select tech stack (FastAPI, PostgreSQL, LangChain, React/Next.js)",
+                        "description": "Choose libraries and versions for backend, AI, and frontend components.",
+                        "estimated_hours": 2.0
+                    },
+                    {
+                        "id": "T001-S02",
+                        "title": "Create repository structure and CI/CD workflow",
+                        "description": "Set up monorepo or multi-repo, configure GitHub Actions for linting, testing, and deployment.",
+                        "estimated_hours": 4.0
+                    },
+                    {
+                        "id": "T001-S03",
+                        "title": "Draft high‑level architecture diagram",
+                        "description": "Document components: ingestion service, vector store, LLM pipeline, planning engine, API layer, UI.",
+                        "estimated_hours": 3.0
+                    },
+                    {
+                        "id": "T001-S04",
+                        "title": "Write project kickoff documentation",
+                        "description": "Include scope, milestones, roles, and communication plan.",
+                        "estimated_hours": 3.0
+                    }
+                ]
+            },
+            {
+                "id": "T002",
+                "title": "Backend Core Services Setup",
+                "description": "Implement FastAPI project skeleton, configure database models, authentication, and basic API scaffolding.",
+                "owner_role": "backend",
+                "assignee": "Ali",
+                "priority": "high",
+                "estimated_hours": 20.0,
+                "dependencies": [
+                    "T001"
+                ],
+                "subtasks": [
+                    {
+                        "id": "T002-S01",
+                        "title": "Initialize FastAPI application",
+                        "description": "Create main app, router structure, and environment configuration.",
+                        "estimated_hours": 3.0
+                    },
+                    {
+                        "id": "T002-S02",
+                        "title": "Design PostgreSQL schema for projects, documents, tasks, users",
+                        "description": "Define tables, relationships, and migration scripts using Alembic.",
+                        "estimated_hours": 5.0
+                    },
+                    {
+                        "id": "T002-S03",
+                        "title": "Implement JWT‑based authentication & role management",
+                        "description": "Endpoints for login, register, and role‑based access control.",
+                        "estimated_hours": 4.0
+                    },
+                    {
+                        "id": "T002-S04",
+                        "title": "Create generic CRUD APIs for documents and plans",
+                        "description": "Endpoints: upload document, retrieve document, get generated plan JSON.",
+                        "estimated_hours": 5.0
+                    },
+                    {
+                        "id": "T002-S05",
+                        "title": "Add basic error handling and logging",
+                        "description": "Standardize response models and integrate structured logging.",
+                        "estimated_hours": 3.0
+                    }
+                ]
+            },
+            {
+                "id": "T003",
+                "title": "Document Ingestion Service",
+                "description": "Develop backend service to accept various document formats, extract raw text, and store in the database and vector store.",
+                "owner_role": "backend",
+                "assignee": "Ali",
+                "priority": "high",
+                "estimated_hours": 18.0,
+                "dependencies": [
+                    "T002"
+                ],
+                "subtasks": [
+                    {
+                        "id": "T003-S01",
+                        "title": "Implement file upload endpoint (PDF, DOCX, TXT)",
+                        "description": "Validate size, type, and store raw file in storage bucket.",
+                        "estimated_hours": 4.0
+                    },
+                    {
+                        "id": "T003-S02",
+                        "title": "Integrate text extraction libraries (pdfminer, python-docx)",
+                        "description": "Convert uploaded files to clean plain text.",
+                        "estimated_hours": 5.0
+                    },
+                    {
+                        "id": "T003-S03",
+                        "title": "Store extracted text in PostgreSQL and vector store",
+                        "description": "Create record linking raw file, extracted text, and vector embeddings.",
+                        "estimated_hours": 5.0
+                    },
+                    {
+                        "id": "T003-S04",
+                        "title": "Return ingestion status and document ID",
+                        "description": "Provide immediate feedback to frontend.",
+                        "estimated_hours": 2.0
+                    },
+                    {
+                        "id": "T003-S05",
+                        "title": "Write unit tests for ingestion pipeline",
+                        "description": "Cover file validation, extraction, and storage.",
+                        "estimated_hours": 2.0
+                    }
+                ]
+            },
+            {
+                "id": "T004",
+                "title": "Vector Store & Retrieval Setup",
+                "description": "Configure a vector database for storing document embeddings and implement similarity search APIs.",
+                "owner_role": "ai_engineer",
+                "assignee": "Ameer",
+                "priority": "high",
+                "estimated_hours": 14.0,
+                "dependencies": [
+                    "T003"
+                ],
+                "subtasks": [
+                    {
+                        "id": "T004-S01",
+                        "title": "Select vector store (e.g., Pinecone, Qdrant, or PostgreSQL pgvector)",
+                        "description": "Evaluate cost and integration simplicity.",
+                        "estimated_hours": 2.0
+                    },
+                    {
+                        "id": "T004-S02",
+                        "title": "Create embedding generation service using OpenAI or local model",
+                        "description": "Wrap LLM embedding call and cache results.",
+                        "estimated_hours": 4.0
+                    },
+                    {
+                        "id": "T004-S03",
+                        "title": "Implement upsert of embeddings into vector store",
+                        "description": "Link each chunk to document ID for later retrieval.",
+                        "estimated_hours": 4.0
+                    },
+                    {
+                        "id": "T004-S04",
+                        "title": "Build retrieval API (k‑nearest neighbor search)",
+                        "description": "Expose endpoint to fetch relevant chunks given a query.",
+                        "estimated_hours": 3.0
+                    },
+                    {
+                        "id": "T004-S05",
+                        "title": "Add integration tests for retrieval accuracy",
+                        "description": "Validate that similar text returns expected chunks.",
+                        "estimated_hours": 1.0
+                    }
+                ]
+            },
+            {
+                "id": "T005",
+                "title": "RAG (Retrieval‑Augmented Generation) Pipeline",
+                "description": "Combine retrieved context with LLM prompts to generate structured project plans.",
+                "owner_role": "ai_engineer",
+                "assignee": "Ameer",
+                "priority": "high",
+                "estimated_hours": 22.0,
+                "dependencies": [
+                    "T004"
+                ],
+                "subtasks": [
+                    {
+                        "id": "T005-S01",
+                        "title": "Design prompt template for project planning",
+                        "description": "Include placeholders for requirements, team roles, and output JSON schema.",
+                        "estimated_hours": 3.0
+                    },
+                    {
+                        "id": "T005-S02",
+                        "title": "Implement RAG orchestrator (LangChain or custom)",
+                        "description": "Retrieve relevant chunks, inject into prompt, call LLM.",
+                        "estimated_hours": 6.0
+                    },
+                    {
+                        "id": "T005-S03",
+                        "title": "Parse LLM response and validate JSON structure",
+                        "description": "Use pydantic models to ensure compliance.",
+                        "estimated_hours": 4.0
+                    },
+                    {
+                        "id": "T005-S04",
+                        "title": "Handle retries and fallback strategies",
+                        "description": "If JSON invalid, re‑prompt with error details.",
+                        "estimated_hours": 3.0
+                    },
+                    {
+                        "id": "T005-S05",
+                        "title": "Expose planning endpoint (POST /plan)",
+                        "description": "Accept document ID, trigger RAG pipeline, store generated plan.",
+                        "estimated_hours": 4.0
+                    },
+                    {
+                        "id": "T005-S06",
+                        "title": "Write integration tests for end‑to‑end planning",
+                        "description": "Use sample LearnHub document to verify output.",
+                        "estimated_hours": 2.0
+                    }
+                ]
+            },
+            {
+                "id": "T006",
+                "title": "Task Assignment & Validation Logic",
+                "description": "Automatically map generated tasks to team roles, enforce constraints, and allow manual adjustments.",
+                "owner_role": "backend",
+                "assignee": "Ali",
+                "priority": "medium",
+                "estimated_hours": 16.0,
+                "dependencies": [
+                    "T005"
+                ],
+                "subtasks": [
+                    {
+                        "id": "T006-S01",
+                        "title": "Define role‑mapping rules (backend ↔ ai_engineer ↔ designer_frontend)",
+                        "description": "Based on task keywords and required skills.",
+                        "estimated_hours": 3.0
+                    },
+                    {
+                        "id": "T006-S02",
+                        "title": "Implement automatic assignee assignment in planning pipeline",
+                        "description": "Add assignee field to each task JSON.",
+                        "estimated_hours": 5.0
+                    },
+                    {
+                        "id": "T006-S03",
+                        "title": "Create validation service to check dependencies and effort estimates",
+                        "description": "Detect circular dependencies and missing owners.",
+                        "estimated_hours": 4.0
+                    },
+                    {
+                        "id": "T006-S04",
+                        "title": "Expose API for manual task edits (PATCH /plan/{id})",
+                        "description": "Allow frontend to modify assignee, priority, etc.",
+                        "estimated_hours": 3.0
+                    }
+                ]
+            },
+            {
+                "id": "T007",
+                "title": "Frontend UI Design System",
+                "description": "Create visual language, component library, and responsive layouts for the application.",
+                "owner_role": "designer_frontend",
+                "assignee": "Ahmed",
+                "priority": "high",
+                "estimated_hours": 24.0,
+                "dependencies": [
+                    "T001"
+                ],
+                "subtasks": [
+                    {
+                        "id": "T007-S01",
+                        "title": "User research & persona definition",
+                        "description": "Define primary users: project submitters and reviewers.",
+                        "estimated_hours": 4.0
+                    },
+                    {
+                        "id": "T007-S02",
+                        "title": "Wireframes for main screens (upload, progress, plan view)",
+                        "description": "Low‑fidelity sketches.",
+                        "estimated_hours": 5.0
+                    }
+                ]
+            }
+        ]
+    },
+    "validation": {
+        "is_valid": true,
+        "errors": []
+    }
+}
